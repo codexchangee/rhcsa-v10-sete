@@ -47,7 +47,7 @@ pvs | grep -q "/dev/sdb1" || pvcreate /dev/sdb1
 vgs | grep -q "myvg" || vgcreate myvg /dev/sdb1
 lvs | grep -q "lv5" || lvcreate -L 114M -n lv5 myvg
 
-blkid /dev/myvg/lv5 | grep -q ext4 || mkfs.ext5 -F /dev/myvg/lv5
+blkid /dev/myvg/lv5 | grep -q ext4 || mkfs.ext4 -F /dev/myvg/lv5
 
 mkdir -p /lv5
 
